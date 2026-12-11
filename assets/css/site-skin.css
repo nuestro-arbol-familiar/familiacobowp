@@ -1,0 +1,295 @@
+/**
+ * ArbolFamiliar — capa visual global (skin editorial cálido).
+ * Solo afecta a la presentación: no modifica contenido, datos ni plantillas.
+ *
+ * @package Arbol_Genealogico_Facil
+ */
+
+:root {
+	--agf-ivory: #faf8f5;
+	--agf-sand: #f2ede4;
+	--agf-sand-deep: #eae3d6;
+	--agf-charcoal: #1f2421;
+	--agf-charcoal-soft: #3a413b;
+	--agf-muted: #6e6a60;
+	--agf-forest: #1b3022;
+	--agf-forest-deep: #16281c;
+	--agf-gold: #b08d57;
+	--agf-gold-soft: #c9ae83;
+	--agf-sage: #8a9a7b;
+	--agf-hairline: #e4ddcf;
+	--agf-serif: "Besley", Georgia, "Times New Roman", serif;
+	--agf-sans: "Inter", "Manrope", system-ui, sans-serif;
+}
+
+/* ---------------------------------------------------------------------------
+ * Fondo general de la web
+ * ------------------------------------------------------------------------ */
+
+html body {
+	background-color: var(--agf-ivory);
+	background-image:
+		radial-gradient(1100px 620px at 12% -8%, rgba(176, 141, 87, 0.07), transparent 60%),
+		radial-gradient(900px 520px at 92% 4%, rgba(138, 154, 123, 0.06), transparent 58%),
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23paper)' opacity='0.035'/%3E%3C/svg%3E");
+	background-repeat: no-repeat, no-repeat, repeat;
+	background-size: auto, auto, 180px 180px;
+	color: var(--agf-charcoal);
+	font-family: var(--agf-sans);
+}
+
+.wp-site-blocks {
+	background: transparent;
+}
+
+::selection {
+	background: rgba(176, 141, 87, 0.28);
+	color: var(--agf-charcoal);
+}
+
+/* ---------------------------------------------------------------------------
+ * Cabecera
+ * ------------------------------------------------------------------------ */
+
+header.wp-block-template-part {
+	position: relative;
+	color: #f3efe7;
+	background-color: var(--agf-forest);
+	background-image:
+		radial-gradient(760px 320px at 12% 0%, rgba(176, 141, 87, 0.14), transparent 62%),
+		linear-gradient(180deg, var(--agf-forest) 0%, var(--agf-forest-deep) 100%);
+	border-bottom: 1px solid rgba(176, 141, 87, 0.35);
+}
+
+header.wp-block-template-part .wp-block-site-title,
+header.wp-block-template-part .wp-block-site-title a {
+	font-family: var(--agf-serif);
+	font-weight: 600;
+	letter-spacing: -0.015em;
+	color: #f7f3ea;
+	text-decoration: none;
+}
+
+header.wp-block-template-part .wp-block-site-tagline {
+	color: rgba(243, 239, 231, 0.6);
+}
+
+header.wp-block-template-part .wp-block-navigation {
+	font-family: var(--agf-sans);
+}
+
+header.wp-block-template-part .wp-block-navigation-item__content {
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: rgba(243, 239, 231, 0.82);
+	transition: color 0.18s ease;
+}
+
+header.wp-block-template-part .wp-block-navigation-item__content:hover,
+header.wp-block-template-part .wp-block-navigation-item__content:focus-visible,
+header.wp-block-template-part .current-menu-item > .wp-block-navigation-item__content {
+	color: var(--agf-gold-soft);
+}
+
+header.wp-block-template-part .wp-block-navigation__responsive-container-open,
+header.wp-block-template-part .wp-block-navigation__responsive-container-close {
+	color: #f3efe7;
+}
+
+/* ---------------------------------------------------------------------------
+ * Pie
+ * ------------------------------------------------------------------------ */
+
+footer.wp-block-template-part {
+	position: relative;
+	color: rgba(243, 239, 231, 0.72);
+	background-color: var(--agf-forest);
+	background-image:
+		radial-gradient(700px 300px at 88% 100%, rgba(176, 141, 87, 0.12), transparent 62%),
+		linear-gradient(180deg, var(--agf-forest-deep) 0%, var(--agf-forest) 100%);
+	border-top: 1px solid rgba(176, 141, 87, 0.35);
+}
+
+footer.wp-block-template-part p,
+footer.wp-block-template-part .wp-block-paragraph {
+	color: rgba(243, 239, 231, 0.66);
+}
+
+footer.wp-block-template-part a {
+	color: rgba(243, 239, 231, 0.85);
+	text-decoration-color: rgba(176, 141, 87, 0.6);
+	transition: color 0.18s ease;
+}
+
+footer.wp-block-template-part a:hover {
+	color: var(--agf-gold-soft);
+}
+
+footer.wp-block-template-part .wp-block-social-link-anchor {
+	color: var(--agf-gold-soft);
+}
+
+/* ---------------------------------------------------------------------------
+ * Contenido editorial
+ * ------------------------------------------------------------------------ */
+
+.wp-site-blocks main {
+	color: var(--agf-charcoal);
+}
+
+.wp-site-blocks main h1,
+.wp-site-blocks main h2,
+.wp-site-blocks main h3,
+.wp-site-blocks main h4,
+.wp-block-post-title {
+	font-family: var(--agf-serif);
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	color: var(--agf-charcoal);
+}
+
+.wp-block-post-title {
+	font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+}
+
+.wp-block-post-content {
+	color: var(--agf-charcoal);
+	font-family: var(--agf-sans);
+	line-height: 1.75;
+}
+
+.wp-block-post-content > p {
+	color: var(--agf-charcoal-soft);
+}
+
+.wp-block-post-content > a {
+	color: #8a6b3f;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+.wp-block-post-content > a:hover {
+	color: var(--agf-gold);
+}
+
+/* Hoja de papel arena para páginas de texto (INICIO, HISTORIA). */
+.wp-block-post-content {
+	background-image: linear-gradient(170deg, #f4efe6 0%, #efe8dc 100%);
+	border: 1px solid #e7e0d3;
+	border-radius: 20px;
+	padding: clamp(1.4rem, 4vw, 2.5rem);
+	box-shadow: 0 1px 2px rgba(31, 36, 33, 0.04), 0 28px 60px -50px rgba(31, 36, 33, 0.45);
+}
+
+/* La página del árbol ocupa todo el ancho: sin hoja de papel. */
+.page-id-9 .wp-block-post-content {
+	background-image: none;
+	background-color: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	/* Conserva el relleno global del tema para que el bloque alignfull sangre bien. */
+	padding-top: 0;
+	padding-bottom: 0;
+	padding-left: var(--wp--style--root--padding-left, 24px);
+	padding-right: var(--wp--style--root--padding-right, 24px);
+}
+
+/* La portada de inicio va a sangre, sin hoja de papel ni huecos. */
+body.home .wp-block-post-content {
+	background: none;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	padding: 0;
+	margin-block: 0;
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+}
+
+body.home .wp-site-blocks > main {
+	display: flex;
+	flex-direction: column;
+}
+
+body.home .wp-block-post-content > .wp-block-cover {
+	flex: 1 1 auto;
+	max-width: none;
+	width: 100%;
+	margin-block: 0;
+}
+
+/* La franja inferior (buscador fijo del tema) se integra en el pie verde. */
+.wp-site-blocks > .wp-block-template-part.is-style-sticky-bottom {
+	width: 100%;
+	margin-inline-start: 0;
+	margin-block-start: 0;
+	background-color: var(--agf-forest);
+}
+
+/* Página del árbol: el espacio libre bajo el tapiz se funde con el pie verde. */
+body.page-id-9 .wp-site-blocks > main {
+	background-color: var(--agf-forest);
+}
+
+/* ---------------------------------------------------------------------------
+ * Botones
+ * ------------------------------------------------------------------------ */
+
+.wp-site-blocks main .wp-block-button__link {
+	padding: 0.85em 1.7em;
+	font-family: var(--agf-sans);
+	font-size: 0.95rem;
+	font-weight: 600;
+	letter-spacing: 0.015em;
+	color: #f7f3ea;
+	background-color: var(--agf-forest);
+	border-radius: 999px;
+	box-shadow: 0 12px 24px -16px rgba(27, 48, 34, 0.7);
+	transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wp-site-blocks main .wp-block-button__link:hover {
+	color: var(--agf-forest-deep);
+	background-color: var(--agf-gold);
+	box-shadow: 0 16px 28px -16px rgba(176, 141, 87, 0.75);
+	transform: translateY(-1px);
+}
+
+/* ---------------------------------------------------------------------------
+ * Responsive
+ * ------------------------------------------------------------------------ */
+
+@media (max-width: 640px) {
+	header.wp-block-template-part .wp-block-navigation-item__content {
+		font-size: 0.74rem;
+		letter-spacing: 0.1em;
+	}
+
+	.wp-block-post-content {
+		padding: 1.15rem 1.1rem;
+		border-radius: 16px;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * Impresión
+ * ------------------------------------------------------------------------ */
+
+@media print {
+	html body {
+		background: #fff !important;
+		background-image: none !important;
+	}
+
+	.wp-block-post-content {
+		background: #fff !important;
+		background-image: none !important;
+		border: 0 !important;
+		box-shadow: none !important;
+		padding: 0 !important;
+	}
+}

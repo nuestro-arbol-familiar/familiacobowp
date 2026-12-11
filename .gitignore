@@ -1,0 +1,11 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temp / deps
+node_modules/
+*.log
+*.tmp
+*.bak
