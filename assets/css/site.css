@@ -20,12 +20,12 @@ a { color: inherit; }
 
 /* Header */
 .site-header {
-  border-bottom: 1px solid var(--line);
-  background: rgba(251,247,241,0.95);
+  border-bottom: 1px solid rgba(176, 141, 87, 0.35);
+  background: #1b3022;
+  background-image: linear-gradient(180deg, #1b3022 0%, #16281c 100%);
   position: sticky;
   top: 0;
   z-index: 20;
-  backdrop-filter: blur(6px);
 }
 .site-header-inner {
   max-width: var(--max);
@@ -38,22 +38,23 @@ a { color: inherit; }
 }
 .site-brand {
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.8rem;
+  font-size: 1.9rem;
   font-weight: 700;
   text-decoration: none;
   letter-spacing: 0.01em;
+  color: #f4efe6;
 }
 .site-nav { display: flex; gap: 22px; flex-wrap: wrap; }
 .site-nav a {
   text-decoration: none;
-  color: var(--muted);
+  color: rgba(244, 239, 230, 0.82);
   font-size: 0.98rem;
   padding-bottom: 4px;
   border-bottom: 2px solid transparent;
 }
 .site-nav a:hover, .site-nav a[aria-current="page"] {
-  color: var(--ink);
-  border-bottom-color: var(--accent);
+  color: #f4efe6;
+  border-bottom-color: #c9ae83;
 }
 
 .site-main { min-height: 60vh; }
@@ -118,7 +119,8 @@ a { color: inherit; }
 .page-hero {
   padding: 64px 24px 40px;
   border-bottom: 1px solid var(--line);
-  background: #f3ede6;
+  background: #efe8dc;
+  background-image: linear-gradient(180deg, #efe8dc 0%, #f6f1e9 100%);
 }
 .page-hero-inner { max-width: var(--max); margin: 0 auto; }
 .page-hero .hero-kicker { color: var(--accent-dark); }

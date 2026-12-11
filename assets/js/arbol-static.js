@@ -25,8 +25,19 @@
     bio.style.display = data.bio ? '' : 'none';
 
     // photo
-    if (data.photo) {
-      photo.src = data.photo;
+    var photoSrc = data.photo || '';
+    // Fallback defensivo: si la ruta es relativa al raíz del sitio pero estamos en /arbol/
+    if (photoSrc && !/^(https?:|data:|\/|\.\.\/)/.test(photoSrc)) {
+      photoSrc = '../' + photoSrc;
+    }
+    if (photoSrc) {
+      photo.onerror = function () {
+        photo.hidden = true;
+        photo.removeAttribute('src');
+        initials.textContent = data.initials || '?';
+        initials.hidden = false;
+      };
+      photo.src = photoSrc;
       photo.alt = 'Foto de ' + (data.name || '');
       photo.hidden = false;
       initials.hidden = true;
