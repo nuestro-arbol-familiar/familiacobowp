@@ -145,66 +145,9 @@ a { color: inherit; }
 }
 .site-footer p { max-width: var(--max); margin: 0 auto; }
 
-/* Tree static layout */
-.tree-wrap { padding: 32px 24px 72px; }
-.tree-wrap .agf-app { max-width: 1400px; margin: 0 auto; }
-.tree-generation { margin: 0 0 28px; }
-.tree-gen-label {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--muted);
-  margin: 0 0 16px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
-  letter-spacing: 0.02em;
-}
-.tree-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 28px 36px;
-  align-items: flex-start;
-}
-.tree-couple {
-  display: flex;
-  align-items: flex-start;
-  gap: 0;
-}
-.tree-solo { display: flex; }
-.tree-union {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 40px 6px 0;
-  min-width: 72px;
-  color: var(--muted);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.tree-union-line {
-  width: 100%;
-  height: 1px;
-  background: #cdbfb0;
-}
-.tree-union-label { white-space: nowrap; }
-
-/* Override plugin card for flow layout on static page */
-.page-arbol .agf-card {
-  position: relative;
-  left: auto !important;
-  top: auto !important;
-  width: 190px;
-  min-height: 220px;
-  cursor: pointer;
-}
-.page-arbol .agf-card-photo {
-  width: 120px;
-  height: 120px;
-}
-.page-arbol .agf-card-name { font-size: 0.98rem; }
+/* Tree (plugin layout) */
+.tree-wrap { padding: 24px 16px 56px; }
+.tree-wrap .agf-app { max-width: 100%; margin: 0 auto; }
 
 /* Modal: ensure it works on static page (plugin CSS provides base) */
 .agf-modal[hidden] { display: none !important; }
