@@ -9,6 +9,8 @@
 	var MAX_SCALE = 3;
 	var ZOOM_STEP = 1.2;
 	var suppressUntil = 0;
+	var musicPlayer = null;
+	var musicButtons = [];
 
 	function clamp(value, min, max) {
 		return Math.min(max, Math.max(min, value));
@@ -24,6 +26,78 @@
 		var apps = document.querySelectorAll('[data-agf-app]');
 		for (var i = 0; i < apps.length; i++) {
 			initApp(apps[i]);
+		}
+		initMusic();
+	}
+
+	/* ---------- Música de fondo ---------- */
+
+	function syncMusic(playing) {
+		for (var i = 0; i < musicButtons.length; i++) {
+			var button = musicButtons[i];
+			button.classList.toggle('is-playing', playing);
+			button.setAttribute('aria-pressed', playing ? 'true' : 'false');
+			button.setAttribute(
+				'aria-label',
+				playing ? 'Silenciar música de fondo' : 'Activar música de fondo'
+			);
+			button.title = playing ? 'Silenciar música de fondo' : 'Activar música de fondo';
+		}
+	}
+
+	function getMusicPlayer(src) {
+		if (musicPlayer) {
+			return musicPlayer;
+		}
+
+		musicPlayer = document.createElement('audio');
+		musicPlayer.loop = true;
+		musicPlayer.preload = 'none';
+		musicPlayer.volume = 0.5;
+		musicPlayer.setAttribute('aria-hidden', 'true');
+		musicPlayer.src = src;
+
+		musicPlayer.addEventListener('play', function () {
+			syncMusic(true);
+		});
+		musicPlayer.addEventListener('pause', function () {
+			syncMusic(false);
+		});
+
+		document.body.appendChild(musicPlayer);
+		return musicPlayer;
+	}
+
+	function initMusic() {
+		var buttons = document.querySelectorAll('[data-agf-music]');
+		if (!buttons.length) {
+			return;
+		}
+
+		for (var i = 0; i < buttons.length; i++) {
+			musicButtons.push(buttons[i]);
+
+			(function (button) {
+				button.addEventListener('click', function () {
+					var src = button.getAttribute('data-agf-audio') || '';
+					if (!src) {
+						return;
+					}
+
+					var player = getMusicPlayer(src);
+
+					if (player.paused) {
+						var playback = player.play();
+						if (playback && typeof playback.catch === 'function') {
+							playback.catch(function () {
+								syncMusic(false);
+							});
+						}
+					} else {
+						player.pause();
+					}
+				});
+			})(buttons[i]);
 		}
 	}
 

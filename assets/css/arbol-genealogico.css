@@ -140,9 +140,52 @@
 	font-variant-numeric: tabular-nums;
 }
 
+.agf-toolbar-end {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	margin-left: auto;
+}
+
 .agf-hint {
 	font-size: 0.75rem;
 	color: var(--agf-muted);
+}
+
+/* ---------- Música de fondo ---------- */
+
+.agf-app .agf-music {
+	flex: 0 0 auto;
+}
+
+.agf-app .agf-music svg {
+	width: 18px;
+	height: 18px;
+}
+
+.agf-app .agf-music .agf-music-on {
+	display: none;
+}
+
+.agf-app .agf-music.is-playing {
+	color: #ffffff;
+	background: var(--agf-accent-strong, #8a6b3f);
+	border-color: var(--agf-accent-strong, #8a6b3f);
+	box-shadow: 0 10px 22px -12px rgba(138, 107, 63, 0.8);
+}
+
+.agf-app .agf-music.is-playing .agf-music-off {
+	display: none;
+}
+
+.agf-app .agf-music.is-playing .agf-music-on {
+	display: block;
+}
+
+.agf-app .agf-music.is-playing:hover {
+	color: #ffffff;
+	background: var(--agf-accent-strong, #8a6b3f);
+	border-color: var(--agf-accent-strong, #8a6b3f);
 }
 
 /* ---------- Botón Imprimir / PDF ---------- */
